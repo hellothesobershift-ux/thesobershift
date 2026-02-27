@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sober Shift | Life is Better Clear</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #1A2E28;
+    --green-mid: #2C5F52;
+    --green-light: #4A7C6F;
+    --green-pale: #7AAA96;
+    --gold: #C4A35A;
+    --gold-light: #E8C87A;
+    --cream: #F7F5F0;
+    --white: #FFFFFF;
+    --text: #1A2E28;
+    --text-muted: #6B8A82;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(26, 46, 40, 0.95);
+    backdrop-filter: blur(10px);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-clover svg { width: 36px; height: 36px; }
+
+  .nav-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .nav-the {
+    font-size: 0.5rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-weight: 200;
+  }
+
+  .nav-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--cream);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green-pale);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--green-dark) !important;
+    padding: 10px 24px;
+    border-radius: 2px;
+    font-weight: 500 !important;
+    transition: background 0.3s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--green-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 40px 80px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(74,124,111,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(196,163,90,0.08) 0%, transparent 50%);
+  }
+
+  .hero-content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+  }
+
+  .hero-clover {
+    margin-bottom: 32px;
+    animation: floatUp 1.4s ease forwards;
+    opacity: 0;
+  }
+
+  @keyframes floatUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: floatUp 1.4s 0.2s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 300;
+    color: var(--cream);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.05;
+    margin-bottom: 24px;
+    animation: floatUp 1.4s 0.35s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-title span { color: var(--gold); font-style: italic; }
+
+  .hero-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--green-pale);
+    line-height: 1.8;
+    margin-bottom: 44px;
+    animation: floatUp 1.4s 0.5s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-line {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 44px;
+    animation: floatUp 1.4s 0.5s ease forwards;
+    opacity: 0;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: floatUp 1.4s 0.65s ease forwards;
+    opacity: 0;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--green-dark);
+    padding: 16px 36px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-secondary {
+    border: 1px solid var(--green-pale);
+    color: var(--green-pale);
+    padding: 16px 36px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: border-color 0.3s, color 0.3s, transform 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 40px; }
+
+  .section-inner { max-width: 1000px; margin: 0 auto; }
+
+  .section-eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 300;
+    color: var(--green-dark);
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+    line-height: 1.15;
+  }
+
+  .section-divider {
+    width: 50px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 28px;
+  }
+
+  /* ── ABOUT ── */
+  .about { background: var(--cream); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-card {
+    background: var(--green-dark);
+    border-radius: 4px;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .about-card .the { font-size: 0.6rem; letter-spacing: 0.6em; color: var(--gold); text-transform: uppercase; }
+  .about-card .name { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; color: var(--cream); letter-spacing: 0.2em; text-transform: uppercase; }
+  .about-card .sub-line { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .about-card .role { font-size: 0.65rem; letter-spacing: 0.3em; color: var(--green-pale); text-transform: uppercase; }
+
+  .about-accent {
+    position: absolute;
+    bottom: -16px;
+    right: -16px;
+    width: 80px;
+    height: 80px;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    opacity: 0.3;
+  }
+
+  .about-text p {
+    font-size: 1rem;
+    font-weight: 300;
+    color: #444;
+    line-height: 1.9;
+    margin-bottom: 20px;
+  }
+
+  .about-text p strong { color: var(--green-mid); font-weight: 500; }
+
+  /* ── SIGNS ── */
+  .signs { background: var(--white); }
+
+  .signs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 50px;
+  }
+
+  .sign-card {
+    border: 1px solid #E8EDE9;
+    border-radius: 4px;
+    padding: 36px 28px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .sign-card:hover { border-color: var(--green-light); transform: translateY(-4px); }
+
+  .sign-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    opacity: 0.5;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .sign-title {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--green-dark);
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .sign-desc {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: #777;
+    line-height: 1.7;
+  }
+
+  /* ── PROGRAM ── */
+  .program { background: var(--green-dark); }
+
+  .program .section-title { color: var(--cream); }
+  .program .section-eyebrow { color: var(--gold); }
+
+  .program-intro {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--green-pale);
+    line-height: 1.9;
+    max-width: 600px;
+    margin-bottom: 60px;
+  }
+
+  .program-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .program-card {
+    background: rgba(74,124,111,0.1);
+    border: 1px solid rgba(74,124,111,0.3);
+    border-radius: 4px;
+    padding: 40px 36px;
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .program-card:hover { background: rgba(74,124,111,0.18); border-color: var(--gold); }
+
+  .program-card.featured {
+    background: rgba(196,163,90,0.1);
+    border-color: var(--gold);
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .program-icon {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+  }
+
+  .program-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--cream);
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+  }
+
+  .program-desc {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--green-pale);
+    line-height: 1.8;
+  }
+
+  .program-price-block { text-align: right; }
+
+  .program-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .program-price-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--green-pale);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .program-includes {
+    list-style: none;
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .program-includes li {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--green-pale);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .program-includes li::before {
+    content: '';
+    width: 16px;
+    height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── TESTIMONIAL ── */
+  .testimonial {
+    background: var(--cream);
+    text-align: center;
+    padding: 100px 40px;
+  }
+
+  .testimonial blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--green-dark);
+    max-width: 700px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+  }
+
+  .testimonial cite {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    color: var(--gold);
+    opacity: 0.2;
+    line-height: 0.5;
+    margin-bottom: 20px;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--green-mid);
+    text-align: center;
+    padding: 100px 40px;
+  }
+
+  .cta-section .section-title { color: var(--cream); }
+
+  .cta-section p {
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(232,240,237,0.75);
+    line-height: 1.9;
+    max-width: 500px;
+    margin: 0 auto 44px;
+  }
+
+  .cta-section .section-eyebrow { text-align: center; }
+  .cta-section .section-divider { margin: 0 auto 28px; }
+
+  .free-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 2px;
+    margin-bottom: 32px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green-dark);
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    text-align: center;
+  }
+
+  .footer-divider { width: 40px; height: 1px; background: rgba(196,163,90,0.4); }
+
+  .footer-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green-pale);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy {
+    font-size: 0.65rem;
+    color: rgba(122,170,150,0.4);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .signs-grid { grid-template-columns: 1fr; }
+    .program-grid { grid-template-columns: 1fr; }
+    .program-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+    .program-price-block { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-clover">
+      <svg width="36" height="36" viewBox="0 0 90 90" fill="none">
+        <path d="M45 42 C45 42 35 34 35 26 C35 20 40 16 45 20 C50 16 55 20 55 26 C55 34 45 42 45 42Z" fill="#4A7C6F" opacity="0.9"/>
+        <path d="M45 48 C45 48 35 56 35 64 C35 70 40 74 45 70 C50 74 55 70 55 64 C55 56 45 48 45 48Z" fill="#4A7C6F" opacity="0.9"/>
+        <path d="M42 45 C42 45 34 35 26 35 C20 35 16 40 20 45 C16 50 20 55 26 55 C34 55 42 45 42 45Z" fill="#4A7C6F" opacity="0.9"/>
+        <path d="M48 45 C48 45 56 35 64 35 C70 35 74 40 70 45 C74 50 70 55 64 55 C56 55 48 45 48 45Z" fill="#4A7C6F" opacity="0.9"/>
+        <circle cx="45" cy="45" r="6" fill="#C4A35A"/>
+        <circle cx="45" cy="45" r="3" fill="#E8C87A"/>
+      </svg>
+    </div>
+    <div class="nav-brand">
+      <span class="nav-the">The</span>
+      <span class="nav-name">Sober Shift</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#signs">Is This You?</a></li>
+    <li><a href="#program">Work With Me</a></li>
+    <li><a href="#book" class="nav-cta">Book Free Call</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-clover">
+      <svg width="80" height="80" viewBox="0 0 90 90" fill="none">
+        <path d="M45 42 C45 42 35 34 35 26 C35 20 40 16 45 20 C50 16 55 20 55 26 C55 34 45 42 45 42Z" fill="#4A7C6F" opacity="0.85"/>
+        <path d="M45 48 C45 48 35 56 35 64 C35 70 40 74 45 70 C50 74 55 70 55 64 C55 56 45 48 45 48Z" fill="#4A7C6F" opacity="0.85"/>
+        <path d="M42 45 C42 45 34 35 26 35 C20 35 16 40 20 45 C16 50 20 55 26 55 C34 55 42 45 42 45Z" fill="#4A7C6F" opacity="0.85"/>
+        <path d="M48 45 C48 45 56 35 64 35 C70 35 74 40 70 45 C74 50 70 55 64 55 C56 55 48 45 48 45Z" fill="#4A7C6F" opacity="0.85"/>
+        <circle cx="45" cy="45" r="6" fill="#C4A35A" opacity="0.9"/>
+        <circle cx="45" cy="45" r="3" fill="#E8C87A"/>
+        <circle cx="45" cy="45" r="42" stroke="#C4A35A" stroke-width="0.5" opacity="0.2"/>
+        <path d="M45 70 C45 70 43 78 40 82" stroke="#4A7C6F" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <p class="hero-eyebrow">Welcome to The Sober Shift</p>
+    <h1 class="hero-title">Life is <span>Better</span><br>Clear</h1>
+    <div class="hero-line"></div>
+    <p class="hero-sub">You don't have to hit rock bottom to decide you want something better.<br>This is your sign that change is possible — and you don't have to do it alone.</p>
+    <div class="btn-group">
+      <a href="#book" class="btn-primary">Book Your Free Call</a>
+      <a href="#program" class="btn-secondary">See How It Works</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-card">
+          <svg width="60" height="60" viewBox="0 0 90 90" fill="none">
+            <path d="M45 42 C45 42 35 34 35 26 C35 20 40 16 45 20 C50 16 55 20 55 26 C55 34 45 42 45 42Z" fill="#4A7C6F"/>
+            <path d="M45 48 C45 48 35 56 35 64 C35 70 40 74 45 70 C50 74 55 70 55 64 C55 56 45 48 45 48Z" fill="#4A7C6F"/>
+            <path d="M42 45 C42 45 34 35 26 35 C20 35 16 40 20 45 C16 50 20 55 26 55 C34 55 42 45 42 45Z" fill="#4A7C6F"/>
+            <path d="M48 45 C48 45 56 35 64 35 C70 35 74 40 70 45 C74 50 70 55 64 55 C56 55 48 45 48 45Z" fill="#4A7C6F"/>
+            <circle cx="45" cy="45" r="6" fill="#C4A35A"/>
+            <circle cx="45" cy="45" r="3" fill="#E8C87A"/>
+          </svg>
+          <div class="the">The</div>
+          <div class="name">Sober Shift</div>
+          <div class="sub-line"></div>
+          <div class="role">Life & Sobriety Coach</div>
+        </div>
+        <div class="about-accent"></div>
+      </div>
+      <div class="about-text">
+        <span class="section-eyebrow">About Darrell</span>
+        <h2 class="section-title">Real Help.<br>No Judgment.</h2>
+        <div class="section-divider"></div>
+        <p>Hey, I'm Darrell. I created The Sober Shift because I know what it feels like to want to change but not know where to start. You don't need a label. You don't need to have "hit rock bottom." You just need to want something better for your life.</p>
+        <p>I'm a certified life and sobriety coach who combines <strong>mindset work, practical tools, and real human support</strong> to help people break free from alcohol — on their terms, at their pace.</p>
+        <p>This isn't about shame or willpower. It's about building a life so good, you won't want to numb it anymore.</p>
+        <a href="#book" class="btn-primary" style="display:inline-block; margin-top:8px;">Let's Talk</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNS -->
+<section class="signs" id="signs">
+  <div class="section-inner">
+    <span class="section-eyebrow">Is This You?</span>
+    <h2 class="section-title">Signs It Might Be Time<br>to Make a Shift</h2>
+    <div class="section-divider"></div>
+    <div class="signs-grid">
+      <div class="sign-card">
+        <div class="sign-num">01</div>
+        <div class="sign-title">You wake up with regret</div>
+        <div class="sign-desc">Mornings feel heavy. You replay the night before and promise yourself "never again" — but the cycle continues.</div>
+      </div>
+      <div class="sign-card">
+        <div class="sign-num">02</div>
+        <div class="sign-title">Anxiety is your baseline</div>
+        <div class="sign-desc">You feel anxious and restless more than you feel calm. Alcohol started as relief but now it's making it worse.</div>
+      </div>
+      <div class="sign-card">
+        <div class="sign-num">03</div>
+        <div class="sign-title">You're not fully present</div>
+        <div class="sign-desc">At work, with family, with yourself — there's a fog. You sense you're missing your own life.</div>
+      </div>
+      <div class="sign-card">
+        <div class="sign-num">04</div>
+        <div class="sign-title">You use it to cope</div>
+        <div class="sign-desc">Stress, boredom, social anxiety — alcohol has become your go-to tool for managing almost everything.</div>
+      </div>
+      <div class="sign-card">
+        <div class="sign-num">05</div>
+        <div class="sign-title">You've tried to cut back</div>
+        <div class="sign-desc">You've set rules for yourself — only weekends, only two drinks — but they never quite stick.</div>
+      </div>
+      <div class="sign-card">
+        <div class="sign-num">06</div>
+        <div class="sign-title">You know something has to change</div>
+        <div class="sign-desc">Deep down there's a quiet voice that says this isn't the life you want. That voice is worth listening to.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section class="program" id="program">
+  <div class="section-inner">
+    <span class="section-eyebrow">Work With Me</span>
+    <h2 class="section-title">Choose Your Path Forward</h2>
+    <div class="section-divider" style="background: rgba(196,163,90,0.5);"></div>
+    <p class="program-intro">Whether you want full one-on-one support or a self-guided starting point, there's a way for us to work together that fits where you are right now.</p>
+    <div class="program-grid">
+
+      <div class="program-card featured">
+        <div>
+          <div class="program-icon">🍀</div>
+          <div class="program-title">30-Day Sober Kickstart</div>
+          <p class="program-desc">My signature one-on-one coaching program. Four weeks of personalised support, accountability, and real tools to help you break the cycle for good.</p>
+          <ul class="program-includes">
+            <li>4 weekly 1-on-1 coaching sessions (30–45 min)</li>
+            <li>Text support between sessions</li>
+            <li>Custom accountability & action plan</li>
+            <li>30-Day Alcohol-Free Challenge Planner included</li>
+            <li>Judgment-free, compassionate support</li>
+          </ul>
+        </div>
+        <div class="program-price-block">
+          <div class="program-price-label">Starting from</div>
+          <div class="program-price">$150</div>
+          <div class="program-price-label" style="margin-top:4px;">per month</div>
+          <a href="#book" class="btn-primary" style="display:inline-block; margin-top:24px; white-space:nowrap;">Book Free Discovery Call</a>
+        </div>
+      </div>
+
+      <div class="program-card">
+        <div class="program-icon">📋</div>
+        <div class="program-title">30-Day Challenge Planner</div>
+        <p class="program-desc">A beautifully designed self-guided planner with daily check-ins, prompts, and tools to keep you on track. Perfect if you want to start on your own terms.</p>
+        <ul class="program-includes" style="margin-top:20px;">
+          <li>Daily alcohol-free tracker</li>
+          <li>Morning & evening reflection prompts</li>
+          <li>Craving management toolkit</li>
+          <li>Instant digital download</li>
+        </ul>
+        <a href="https://www.etsy.com/shop/TheSoberShiftStore" target="_blank" class="btn-primary" style="display:inline-block; margin-top:28px;">🍀 Get the Planner — $9</a>
+        <p style="font-size:0.65rem; color: var(--green-pale); margin-top:10px; letter-spacing:0.1em;">Instant digital download · Print at home</p>
+      </div>
+
+      <div class="program-card">
+        <div class="program-icon">☎️</div>
+        <div class="program-title">Free Discovery Call</div>
+        <p class="program-desc">Not sure where to start? Book a free 30-minute call. No pitch, no pressure — just a real conversation about where you are and what might help.</p>
+        <ul class="program-includes" style="margin-top:20px;">
+          <li>30 minutes, completely free</li>
+          <li>No obligation whatsoever</li>
+          <li>Walk away with clarity and next steps</li>
+          <li>Available via phone or video</li>
+        </ul>
+        <a href="#book" class="btn-primary" style="display:inline-block; margin-top:28px;">Book Now — It's Free</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="quote-mark">"</div>
+  <blockquote>You don't have to want to quit forever. You just have to want today to be different. That's enough to start.</blockquote>
+  <div class="section-divider" style="margin: 0 auto 20px;"></div>
+  <cite>— Darrell, The Sober Shift</cite>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="book">
+  <div class="section-inner" style="text-align:center;">
+    <span class="section-eyebrow" style="display:block; text-align:center;">Ready to Begin?</span>
+    <h2 class="section-title" style="color: var(--cream);">Your Shift Starts<br>With One Conversation</h2>
+    <div class="section-divider" style="margin: 0 auto 28px;"></div>
+    <p>Book a free 30-minute discovery call. No pressure, no judgment — just a real conversation about what you need and whether we're the right fit.</p>
+    <div class="free-badge">100% Free · No Obligation</div>
+    <br>
+    <a href="https://calendly.com" target="_blank" class="btn-primary" style="font-size:0.8rem; padding:18px 48px;">Book Your Free Call Today</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <svg width="40" height="40" viewBox="0 0 90 90" fill="none">
+    <path d="M45 42 C45 42 35 34 35 26 C35 20 40 16 45 20 C50 16 55 20 55 26 C55 34 45 42 45 42Z" fill="#4A7C6F" opacity="0.6"/>
+    <path d="M45 48 C45 48 35 56 35 64 C35 70 40 74 45 70 C50 74 55 70 55 64 C55 56 45 48 45 48Z" fill="#4A7C6F" opacity="0.6"/>
+    <path d="M42 45 C42 45 34 35 26 35 C20 35 16 40 20 45 C16 50 20 55 26 55 C34 55 42 45 42 45Z" fill="#4A7C6F" opacity="0.6"/>
+    <path d="M48 45 C48 45 56 35 64 35 C70 35 74 40 70 45 C74 50 70 55 64 55 C56 55 48 45 48 45Z" fill="#4A7C6F" opacity="0.6"/>
+    <circle cx="45" cy="45" r="5" fill="#C4A35A" opacity="0.7"/>
+  </svg>
+  <div class="footer-divider"></div>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#signs">Is This You?</a></li>
+    <li><a href="#program">Work With Me</a></li>
+    <li><a href="#book">Book a Call</a></li>
+  </ul>
+  <div class="footer-divider"></div>
+  <p class="footer-copy">© 2026 The Sober Shift · Darrell · Life is Better Clear 🍀</p>
+</footer>
+
+</body>
+</html>
